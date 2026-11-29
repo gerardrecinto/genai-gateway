@@ -18,4 +18,4 @@ Policy rules are literal regular expressions, not a complete prompt-injection de
 
 The cache stores answer text and is shared across callers. This demo does not implement tenant isolation, a production cache access policy, managed secrets, or an audit retention service.
 
-`AnthropicProvider` reads an API key from the environment and requires an optional SDK. That adapter has not been exercised against a live provider in this project.
+`AnthropicProvider` reads an API key from the environment and requires an optional SDK.

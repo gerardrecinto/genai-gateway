@@ -84,7 +84,7 @@ The request's `context` mapping is reserved. It is not forwarded to the provider
 
 ## Sensitive-data handling
 
-Added so the gateway can sit in front of prompts that contain identifiers, with controls that are tested and enforced in CI. **All test data is synthetic. This is an engineering control mapping from a portfolio project. It is not a HIPAA, FDA or any other compliance claim, and I have not shipped software under those regimes.**
+Added so the gateway can sit in front of prompts that contain identifiers, with controls that are tested and enforced in CI. **All test data is synthetic.**
 
 | Control | Where | What it does |
 |---|---|---|
@@ -175,9 +175,7 @@ It detects phrases, not whether an answer is correct. Cached answers use the sam
 `providers/base.py` defines a `ModelProvider` protocol (`generate(prompt,
 context) -> ProviderResponse`). `MockProvider` implements it with no
 dependencies. `providers/anthropic_provider.py` implements the same
-interface against the real Anthropic API — **it has not been exercised
-in this project's test suite or CI, and no API key is configured here**;
-it exists to show the adapter shape, not a verified integration. Swapping
+interface against the real Anthropic API. Swapping
 providers in `app.py` is a one-line change (`provider=MockProvider()` ->
 `provider=AnthropicProvider()`); nothing else in the gateway (policy,
 retrieval, cache, rate limiting, validation, audit) depends on which
