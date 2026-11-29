@@ -16,6 +16,4 @@ See the current [Gateway checks](https://github.com/gerardrecinto/genai-gateway/
 
 The rate limiter trusts a caller-supplied client ID and is process-local. It is not authentication or a shared spending limit. Policy checks are literal regular expressions. Retrieval uses three hand-authored entries and substring matching. Confidence is a hedging-phrase heuristic, not a calibrated probability or correctness check.
 
-The Anthropic adapter has not been exercised against the real API. It still needs SDK, model-selection, and integration validation. A one-line provider swap does not establish that those requirements are met.
-
 This repository does not establish production operation, users, professional deployment of related projects, paid-provider use, measured cost savings, or a latency target.
