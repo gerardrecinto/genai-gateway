@@ -1,5 +1,7 @@
 # genai-gateway
 
+**Live site:** [https://gerardrecinto.github.io/genai-gateway/](https://gerardrecinto.github.io/genai-gateway/)
+
 A local GenAI gateway for engineers testing policy and retrieval before a model call. It includes a mock provider, optional Redis caching, process-local rate limiting, timing, and audit records without raw prompt or response text.
 
 **Scope:** The default provider is a local mock, so the checked-in path needs no paid API.
