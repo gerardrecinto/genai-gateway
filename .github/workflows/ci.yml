@@ -44,6 +44,11 @@ jobs:
         run: ruff check genai_gateway tests
       - name: Unit and real Redis integration tests
         run: python -m pytest tests/ -v
+      - name: Corpus quality and eval gate
+        run: |
+          python -m genai_gateway.evals quality
+          python -m genai_gateway.evals run --prompt v2 --gate
+          if python -m genai_gateway.evals run --prompt v1 --gate; then echo "v1 should fail the gate"; exit 1; fi
       - name: Check the local HTTP flow and default audit output
         shell: bash
         run: |
