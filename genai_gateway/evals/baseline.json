@@ -1,0 +1,10 @@
+{
+  "tolerance": 0.02,
+  "recall_at_3": 1.0,
+  "mrr": 1.0,
+  "answer_correct": 0.7778,
+  "groundedness": 1.0,
+  "citation_accuracy": 1.0,
+  "refusal_accuracy": 1.0,
+  "latency_p95_ms_max": 50
+}

@@ -6,6 +6,31 @@ A local GenAI gateway for engineers testing policy and retrieval before a model 
 
 **Scope:** The default provider is a local mock, so the checked-in path needs no paid API.
 
+## RAG, evals and Azure OpenAI
+
+Ask a question against the local corpus, with sources, a versioned prompt and a quality gate in CI.
+
+| Piece | Where |
+|---|---|
+| BM25 retrieval over markdown, no vector store | `genai_gateway/rag/bm25.py`, `corpus/` |
+| Corpus data quality check (empty, tiny, huge, duplicate chunks) | `python -m genai_gateway.evals quality` |
+| Versioned prompts, recorded with every answer | `genai_gateway/rag/prompts.py` |
+| `POST /ask`: policy and redaction, then retrieval, prompt, provider | `genai_gateway/app.py` |
+| Azure OpenAI chat completions provider | `genai_gateway/providers/azure_openai_provider.py` |
+| Eval harness: recall at 3, MRR, answer match, groundedness, citation accuracy, refusal accuracy, p50 and p95 latency | `genai_gateway/evals/` |
+| Baseline gate, fails the build on a drop | `genai_gateway/evals/baseline.json` |
+
+```bash
+python -m genai_gateway.evals run --prompt v1 --gate   # GATE FAIL, refusal_accuracy 0.0
+python -m genai_gateway.evals run --prompt v2 --gate   # GATE PASS
+curl -s localhost:8000/ask -H 'content-type: application/json' \
+  -d '{"question":"How do I get zero downtime during a rollout?"}'
+```
+
+Use Azure OpenAI for `/ask` with `RAG_PROVIDER=azure_openai` plus `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY` and `AZURE_OPENAI_DEPLOYMENT`.
+
+What is tested: 16 new tests cover retrieval ranking, the quality check, the gate passing and failing, CLI exit codes, `/ask`, and the Azure request shape, usage parsing and errors against a local transport. The eval provider is an offline stand-in that extracts a sentence, so the scores measure retrieval, prompts and the gate, not model quality. The Azure provider has not called a live deployment. The golden set has 22 questions (18 answerable, 4 not) over 8 short documents.
+
 ## Request path
 
 ```
@@ -138,7 +163,7 @@ python -m genai_gateway.audit_chain head ./audit.jsonl   # store this value some
 
 ```
 $ python -m pytest tests -q
-67 passed, 3 skipped          # the 3 skipped need a local Redis
+83 passed, 3 skipped          # the 3 skipped need a local Redis
 
 $ scripts/controls_check.sh
 36 passed in 0.25s

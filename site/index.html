@@ -136,18 +136,48 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
 @media (prefers-reduced-motion:reduce){.pl-bg i,html.pl h1{animation:none}html.pl .pl-hide{opacity:1;transform:none;transition:none}.pl-bar{display:none}}
 /* polish:end */
 </style>
+<style id="evals-css">
+.ev-flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:26px 0 8px;position:relative}
+.ev-node{flex:1 1 130px;min-width:130px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center;font-size:13px;position:relative}
+.ev-node b{display:block;font-size:14px;margin-bottom:2px}
+.ev-node span{color:var(--mute)}
+.ev-link{flex:0 0 28px;height:2px;background:linear-gradient(90deg,#10b981,#06b6d4);position:relative;overflow:visible}
+.ev-link:after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#06b6d4;animation:ev-dot 2.4s linear infinite;animation-delay:var(--t,0s)}
+@keyframes ev-dot{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.ev-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px}
+.ev-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ev-card h3{margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}
+.ev-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.ev-badge.pass{background:var(--ok-bg);color:var(--ok)}
+.ev-badge.fail{background:var(--err-bg);color:var(--err)}
+.ev-card p{color:var(--mute);font-size:14px;margin:0 0 12px}
+.ev-row{display:grid;grid-template-columns:128px 1fr 44px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.bar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#10b981,#06b6d4)}
+.ev-card.bad .bar i{background:linear-gradient(90deg,#f87171,#fb923c)}
+html.ev .bar i{width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.ev .go .bar i{width:var(--w)}
+.ev-row b{text-align:right;font-variant-numeric:tabular-nums}
+.ev-term{margin-top:18px}
+.ev-term pre{margin:0}
+.ev-cursor:after{content:"";display:inline-block;width:7px;height:14px;background:currentColor;margin-left:2px;vertical-align:-2px;animation:ev-blink 1s steps(2) infinite}
+@keyframes ev-blink{50%{opacity:0}}
+.ev-note{color:var(--mute);font-size:13px;margin-top:14px}
+@media (max-width:640px){.ev-link{flex-basis:100%;height:18px;width:2px;margin:0 auto;background:linear-gradient(180deg,#10b981,#06b6d4)}.ev-link:after{display:none}.ev-row{grid-template-columns:104px 1fr 40px}}
+@media (prefers-reduced-motion:reduce){.ev-link:after,.ev-cursor:after{animation:none}html.ev .bar i{transition:none}}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>genai-gateway</a>
-  <div class="links"><a href="#try" class="hide-s">Try it</a><a href="#install" class="hide-s">Install</a><a class="btn" href="https://github.com/gerardrecinto/genai-gateway">GitHub</a></div>
+  <div class="links"><a href="#try" class="hide-s">Try it</a><a href="#evals" class="hide-s">Evals</a><a href="#install" class="hide-s">Install</a><a class="btn" href="https://github.com/gerardrecinto/genai-gateway">GitHub</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <h1>Most requests should never reach the <em>model</em>.</h1>
   <p class="lede">A provider-agnostic GenAI gateway. Policy checks, structured retrieval and a cache run first. A model call happens only when nothing else resolves the request, and every path is rate limited, traced and audited without storing the prompt.</p>
   <div class="cta"><a class="btn primary" href="#try">Send a request</a><a class="btn" href="#install">Run it locally</a></div>
-  <div class="stats"><div><b>5</b>stages before an answer ships</div><div><b>0</b>prompt text in the audit log</div><div><b>0</b>model APIs called here</div></div>
+  <div class="stats"><div><b>5</b>stages before an answer ships</div><div><b>0</b>prompt text in the audit log</div><div><b>22</b>golden questions gated in CI</div><div><b>0</b>model APIs called here</div></div>
 </div></header>
 
 
@@ -197,6 +227,40 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
 <section><div class="wrap">
   <h2>Audit without storing the prompt</h2>
   <p class="sub">The audit log keeps a short hash and the length of the prompt and the response, never the text. The request panel above shows the exact record the gateway wrote for your last request.</p>
+</div></section>
+
+<section id="evals"><div class="wrap">
+  <h2>Retrieval you can measure</h2>
+  <p class="sub">The <code>/ask</code> path retrieves with BM25, builds a versioned prompt, calls a provider and returns the answer with its sources. A gate runs 22 golden questions and fails the build when quality drops.</p>
+  <div class="ev-flow" aria-label="Question, retrieval, prompt, provider, answer with sources">
+    <div class="ev-node"><b>Question</b><span>redacted first</span></div><div class="ev-link" style="--t:0s"></div>
+    <div class="ev-node"><b>BM25</b><span>top 3 chunks</span></div><div class="ev-link" style="--t:.5s"></div>
+    <div class="ev-node"><b>Prompt v1 or v2</b><span>versioned</span></div><div class="ev-link" style="--t:1s"></div>
+    <div class="ev-node"><b>Provider</b><span>Azure OpenAI, mock, extractive</span></div><div class="ev-link" style="--t:1.5s"></div>
+    <div class="ev-node"><b>Answer</b><span>with source ids</span></div>
+  </div>
+  <div class="ev-cards" id="ev-cards">
+    <div class="ev-card bad"><h3>Prompt v1 <span class="ev-badge fail">GATE FAIL</span></h3><p>No "say you don't know" line. It answers every unanswerable question.</p>
+      <div class="ev-row"><span>Recall at 3</span><div class="bar"><i style="--w:100%"></i></div><b>1.00</b></div>
+      <div class="ev-row"><span>Citations</span><div class="bar"><i style="--w:100%;--d:.1s"></i></div><b>1.00</b></div>
+      <div class="ev-row"><span>Answer correct</span><div class="bar"><i style="--w:77.78%;--d:.2s"></i></div><b>0.78</b></div>
+      <div class="ev-row"><span>Refusals</span><div class="bar"><i style="--w:2%;--d:.3s"></i></div><b>0.00</b></div></div>
+    <div class="ev-card"><h3>Prompt v2 <span class="ev-badge pass">GATE PASS</span></h3><p>Answer only from the context, cite the source, otherwise say you don't know.</p>
+      <div class="ev-row"><span>Recall at 3</span><div class="bar"><i style="--w:100%"></i></div><b>1.00</b></div>
+      <div class="ev-row"><span>Citations</span><div class="bar"><i style="--w:100%;--d:.1s"></i></div><b>1.00</b></div>
+      <div class="ev-row"><span>Answer correct</span><div class="bar"><i style="--w:77.78%;--d:.2s"></i></div><b>0.78</b></div>
+      <div class="ev-row"><span>Refusals</span><div class="bar"><i style="--w:100%;--d:.3s"></i></div><b>1.00</b></div></div>
+  </div>
+  <div class="ev-term"><pre class="mono" id="ev-term" data-text="$ python -m genai_gateway.evals run --prompt v1 --gate
+GATE FAIL
+  refusal_accuracy: 0.0 is below 1.0 minus 0.02
+$ python -m genai_gateway.evals run --prompt v2 --gate
+GATE PASS"><span class="ev-cursor">$ python -m genai_gateway.evals run --prompt v1 --gate
+GATE FAIL
+  refusal_accuracy: 0.0 is below 1.0 minus 0.02
+$ python -m genai_gateway.evals run --prompt v2 --gate
+GATE PASS</span></pre></div>
+  <p class="ev-note">The default eval provider is an offline stand-in that extracts a sentence, so the numbers measure retrieval, prompts and the gate, not model quality. The Azure OpenAI provider uses the same interface and is tested against a local transport.</p>
 </div></section>
 
 <section id="install" class="install"><div class="wrap">
@@ -325,6 +389,22 @@ els.forEach(function(e,i){e.classList.add("pl-hide");e.style.setProperty("--d",(
 d.querySelectorAll("pre").forEach(function(p){if(p.querySelector(".pl-copy"))return;var b=d.createElement("button");b.type="button";b.className="pl-copy";b.textContent="Copy";b.addEventListener("click",function(){var t=p.innerText.replace(/Copy$/,"").trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Press Ctrl+C"});setTimeout(function(){b.textContent="Copy"},1600)});p.appendChild(b)});
 }catch(e){}})();
 /* polish:end */
+</script>
+<script id="evals-js">
+(function(){
+  var h=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var cards=document.getElementById('ev-cards'),term=document.getElementById('ev-term');
+  if(!cards||!('IntersectionObserver' in window)){return;}
+  h.classList.add('ev');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    io.unobserve(e.target);
+    if(e.target===cards){[].forEach.call(cards.children,function(c){c.classList.add('go')});}
+    if(e.target===term&&!reduce){var full=term.getAttribute('data-text'),i=0;term.textContent='';
+      var t=setInterval(function(){i+=2;term.textContent=full.slice(0,i);if(i>=full.length){clearInterval(t);term.textContent=full;}},18);}
+  })},{threshold:.35});
+  io.observe(cards);if(term)io.observe(term);
+  if(reduce){[].forEach.call(cards.children,function(c){c.classList.add('go')});}
+})();
 </script>
 </body>
 </html>

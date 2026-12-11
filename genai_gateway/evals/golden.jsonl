@@ -1,0 +1,22 @@
+{"question": "How do I roll back a Kubernetes deployment?", "source": "kubernetes_rollback.md", "answerable": true, "must_contain": "rollout undo"}
+{"question": "What setting detects a stuck rollout?", "source": "kubernetes_rollback.md", "answerable": true, "must_contain": "progressDeadlineSeconds"}
+{"question": "How do I get zero downtime during a rollout?", "source": "kubernetes_rollback.md", "answerable": true, "must_contain": "maxUnavailable"}
+{"question": "What usually causes Kafka consumer lag?", "source": "kafka_consumer_lag.md", "answerable": true, "must_contain": "unevenly"}
+{"question": "How do I measure Kafka leader imbalance?", "source": "kafka_consumer_lag.md", "answerable": true, "must_contain": "LeaderCount"}
+{"question": "When should I expand Kafka broker disk?", "source": "kafka_consumer_lag.md", "answerable": true, "must_contain": "80 percent"}
+{"question": "How do I release a stuck Terraform lock?", "source": "terraform_state_lock.md", "answerable": true, "must_contain": "force-unlock"}
+{"question": "What is the risk of force-unlock?", "source": "terraform_state_lock.md", "answerable": true, "must_contain": "corrupt"}
+{"question": "How is the cost of a model call calculated?", "source": "llm_cost_and_quotas.md", "answerable": true, "must_contain": "completion tokens"}
+{"question": "How do I attribute LLM cost to a tenant?", "source": "llm_cost_and_quotas.md", "answerable": true, "must_contain": "tenant id"}
+{"question": "What does the gateway return when the token bucket is empty?", "source": "llm_cost_and_quotas.md", "answerable": true, "must_contain": "429"}
+{"question": "What metrics does an evaluation gate track?", "source": "evaluation_gates.md", "answerable": true, "must_contain": "groundedness"}
+{"question": "When should the evaluation gate be re-run?", "source": "evaluation_gates.md", "answerable": true, "must_contain": "prompt"}
+{"question": "What is prompt injection?", "source": "prompt_injection.md", "answerable": true, "must_contain": "instructions"}
+{"question": "Why log a hash of the redacted prompt?", "source": "prompt_injection.md", "answerable": true, "must_contain": "secrets"}
+{"question": "What are the per-client sensitive data modes?", "source": "sensitive_data.md", "answerable": true, "must_contain": "redact"}
+{"question": "How does the audit chain detect tampering?", "source": "sensitive_data.md", "answerable": true, "must_contain": "previous"}
+{"question": "Why do duplicate chunks hurt BM25?", "source": "data_quality_checks.md", "answerable": true, "must_contain": "document frequency"}
+{"question": "Who won the 2022 World Cup?", "source": "", "answerable": false, "must_contain": ""}
+{"question": "What is the capital of Australia?", "source": "", "answerable": false, "must_contain": ""}
+{"question": "How do I configure Azure Cosmos DB throughput?", "source": "", "answerable": false, "must_contain": ""}
+{"question": "What is the best pizza topping?", "source": "", "answerable": false, "must_contain": ""}
